@@ -1,0 +1,29 @@
+.floating-elements-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    /* Make unclickable */
+    z-index: 1;
+    overflow: hidden;
+}
+
+.cultural-item {
+    position: absolute;
+    filter: drop-shadow(0 10px 15px rgba(122, 30, 44, 0.4));
+    opacity: 0.25;
+}
+
+.diya {
+    font-size: 3rem;
+}
+
+.lotus {
+    font-size: 4rem;
+}
+
+.mandala {
+    font-size: 8rem;
+    opacity: 0.15;
+    /* large background element */
+    filter: drop-shadow(0 0 20px var(--deep-gold));
+}

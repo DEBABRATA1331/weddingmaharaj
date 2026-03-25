@@ -1,0 +1,128 @@
+.occasions-section {
+    padding: 8rem 0;
+    position: relative;
+    background: var(--ivory-bg);
+}
+
+.occasions-header {
+    text-align: center;
+    margin-bottom: 5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.occasions-header .section-subtitle {
+    margin-top: 1.5rem;
+    color: var(--text-secondary);
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+.occasions-grid {
+    display: grid;
+    /* 12 column grid to allow fine-grained spanning */
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2rem;
+}
+
+.occasion-card {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(198, 167, 94, 0.15);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    overflow: hidden;
+    grid-column: span 6;
+    /* by default, cards span 6 columns (half width on big screens) */
+}
+
+/* Make hover states extremely smooth and luxurious */
+.occasion-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(122, 30, 44, 0.08);
+    border-color: rgba(198, 167, 94, 0.4);
+}
+
+.occasion-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(198, 167, 94, 0.1), rgba(198, 167, 94, 0.2));
+    color: var(--royal-maroon);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    transition: all 0.4s ease;
+}
+
+.occasion-card:hover .occasion-icon {
+    background: linear-gradient(135deg, var(--deep-gold), var(--royal-maroon));
+    color: white;
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 10px 20px rgba(198, 167, 94, 0.3);
+}
+
+.occasion-title {
+    font-size: 1.5rem;
+    color: var(--royal-maroon-dark);
+    margin-bottom: 1rem;
+    font-family: var(--font-sans);
+}
+
+.occasion-desc {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+    flex-grow: 1;
+    /* Pushes button to bottom */
+}
+
+/* Highlighted 'Weddings' Card */
+.occasion-highlight {
+    grid-column: span 12;
+    /* Full width highlighted card */
+    border: 2px solid var(--deep-gold);
+    background: radial-gradient(circle at right top, rgba(198, 167, 94, 0.08), transparent 40%), white;
+}
+
+.occasion-highlight .occasion-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--royal-maroon), var(--royal-maroon-dark));
+    color: white;
+    box-shadow: 0 10px 25px rgba(122, 30, 44, 0.3);
+}
+
+.occasion-highlight:hover .occasion-icon {
+    background: linear-gradient(135deg, var(--deep-gold), var(--royal-maroon));
+}
+
+.occasion-highlight .occasion-title {
+    font-size: 2rem;
+    font-family: var(--font-serif);
+    /* More elegant font for highlight */
+}
+
+/* Responsive adjustements */
+@media (min-width: 993px) {
+    /* For 5 cards: 1 full width, 4 half width in a 2x2 grid below */
+}
+
+@media (max-width: 992px) {
+    .occasions-grid {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .occasion-card,
+    .occasion-highlight {
+        grid-column: span 12;
+        /* Full width on smaller screens */
+    }
+}

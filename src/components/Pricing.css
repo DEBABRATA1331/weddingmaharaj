@@ -1,0 +1,193 @@
+.pricing-section {
+    padding: 8rem 2rem;
+}
+
+.pricing-header {
+    text-align: center;
+    margin-bottom: 5rem;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    align-items: center;
+    /* keep cards aligned even if middle is taller */
+}
+
+.pricing-card {
+    background: white;
+    border-radius: 24px;
+    padding: 3rem 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(198, 167, 94, 0.2);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    /* Important for spotlight bounds */
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    --spotlight-color: rgba(198, 167, 94, 0.15);
+    /* Gold glow for normal cards */
+}
+
+.pricing-spotlight {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.pricing-card:hover .pricing-spotlight {
+    opacity: 1;
+}
+
+.pricing-content-wrapper {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.pricing-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.premium-card {
+    background: var(--royal-maroon-dark);
+    color: white;
+    transform: scale(1.05);
+    /* slightly larger by default */
+    border: none;
+    box-shadow: 0 20px 50px rgba(122, 30, 44, 0.2);
+    z-index: 2;
+    --spotlight-color: rgba(255, 255, 255, 0.12);
+    /* Brighter, white spotlight for dark card */
+}
+
+.premium-card:hover {
+    transform: scale(1.05) translateY(-8px);
+}
+
+.popular-badge {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--deep-gold);
+    color: var(--royal-maroon-dark);
+    padding: 0.5rem 1.5rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 10px rgba(198, 167, 94, 0.3);
+}
+
+.pricing-card-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.premium-card .pricing-card-header {
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.pricing-card-header h3 {
+    font-family: var(--font-sans);
+    font-size: 1.5rem;
+    color: var(--royal-maroon);
+    margin-bottom: 1rem;
+}
+
+.premium-card .pricing-card-header h3 {
+    color: var(--deep-gold);
+}
+
+.price {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    line-height: 1;
+}
+
+.price-desc {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    height: 40px;
+    /* fixed height for alignment */
+}
+
+.premium-card .price-desc {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.pricing-features {
+    flex-grow: 1;
+    margin-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.pricing-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1rem;
+}
+
+.pricing-features li::before {
+    content: '✓';
+    color: var(--deep-gold);
+    font-weight: bold;
+}
+
+.pricing-features li.disabled {
+    color: var(--text-secondary);
+    opacity: 0.5;
+}
+
+.pricing-features li.disabled::before {
+    content: '✕';
+    color: currentColor;
+}
+
+.premium-card .pricing-features li.disabled {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.full-width {
+    width: 100%;
+}
+
+.premium-card .btn-primary {
+    background: var(--deep-gold);
+    color: var(--royal-maroon-dark);
+}
+
+.premium-card .btn-primary:hover {
+    background: var(--deep-gold-light);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 992px) {
+    .pricing-grid {
+        gap: 3rem;
+    }
+
+    .premium-card {
+        transform: scale(1);
+    }
+
+    .premium-card:hover {
+        transform: translateY(-5px);
+    }
+}

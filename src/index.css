@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --royal-maroon: #7A1E2C;
+  --royal-maroon-light: #9d2638;
+  --royal-maroon-dark: #5c1621;
+  --deep-gold: #C6A75E;
+  --deep-gold-light: #d4bc82;
+  --ivory-bg: #FAF9F6;
+  --text-primary: #1A1A1A;
+  --text-secondary: #4A4A4A;
+  
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Inter', sans-serif;
+  
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--ivory-bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Global Utilities */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--royal-maroon), var(--deep-gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem 2rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  border: none;
+  font-family: var(--font-sans);
+}
+
+.btn-primary {
+  background-color: var(--royal-maroon);
+  color: white;
+  box-shadow: 0 4px 14px rgba(122, 30, 44, 0.25);
+}
+
+.btn-primary:hover {
+  background-color: var(--royal-maroon-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(122, 30, 44, 0.3);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--royal-maroon);
+  border: 1px solid var(--royal-maroon);
+}
+
+.btn-outline:hover {
+  background-color: var(--royal-maroon);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Glassmorphism */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ivory-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--deep-gold-light);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--deep-gold);
+}
